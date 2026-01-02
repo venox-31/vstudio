@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>V Studio Pro </title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="v-app">
+    <nav class="v-nav">
+        <div class="v-logo">V <span>STUDIO</span></div>
+        <div class="v-actions">
+            <button onclick="saveCanvas()" class="v-btn primary">حفظ التصميم</button>
+            <button onclick="clearCanvas()" class="v-btn danger">مسح الكل</button>
+        </div>
+    </nav>
+
+    <div class="v-body">
+        <aside class="v-sidebar">
+            <div class="v-group">
+                <label>الأدوات</label>
+                <div class="v-grid">
+                    <button class="t-btn active" data-tool="select" title="تحريك"><i data-lucide="move"></i></button>
+                    <button class="t-btn" data-tool="pen" title="قلم"><i data-lucide="pencil"></i></button>
+                    <button class="t-btn" data-tool="eraser" title="ممحاة"><i data-lucide="eraser"></i></button>
+                    <button class="t-btn" data-tool="text" title="نص"><i data-lucide="type"></i></button>
+                </div>
+            </div>
+
+            <div class="v-group">
+                <label>الأشكال</label>
+                <div class="shapes-gallery">
+                    <button class="s-btn" data-shape="rect"><i data-lucide="square"></i></button>
+                    <button class="s-btn" data-shape="circle"><i data-lucide="circle"></i></button>
+                    <button class="s-btn" data-shape="triangle"><i data-lucide="triangle"></i></button>
+                </div>
+            </div>
+
+            <div class="v-group">
+                <label>اللون والحجم</label>
+                <input type="color" id="colorPicker" value="#3b82f6" class="v-color">
+                <input type="range" id="sizeSlider" min="10" max="200" value="45">
+            </div>
+
+            <button onclick="document.getElementById('imgInp').click()" class="v-btn full-btn">إضافة صورة +</button>
+            <input type="file" id="imgInp" hidden accept="image/*">
+        </aside>
+
+        <main class="v-main">
+            <div class="canvas-holder">
+                <canvas id="canvas" width="800" height="600"></canvas>
+                <input type="text" id="textEditor" style="display:none; position:absolute; z-index:100;">
+            </div>
+        </main>
+
+        <aside class="v-layers">
+            <div class="layer-header">
+                <label>الطبقات</label>
+                <button onclick="addNewLayer()" class="add-l-btn"><i data-lucide="plus"></i></button>
+            </div>
+            <div id="layersList"></div>
+            <div class="v-layer-ctrl">
+                <button onclick="moveLayerUp()"><i data-lucide="chevron-up"></i></button>
+                <button onclick="moveLayerDown()"><i data-lucide="chevron-down"></i></button>
+                <button onclick="deleteLayer()" class="danger"><i data-lucide="trash-2"></i></button>
+            </div>
+        </aside>
+    </div>
+</div>
+<script src="app.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

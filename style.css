@@ -1,0 +1,375 @@
+/* --- V STUDIO PRO: ADVANCED ULTIMATE UI --- */
+:root {
+    --bg-deep: #02040a;
+    --bg-panel: #0d1117;
+    --bg-surface: #161b22;
+    --bg-input: #010409;
+    --accent: #2f81f7;
+    --accent-glow: rgba(47, 129, 247, 0.35);
+    --border: #30363d;
+    --border-hover: #484f58;
+    --text-main: #e6edf3;
+    --text-dim: #8b949e;
+    --danger: #f85149;
+    --success: #3fb950;
+    --radius-xl: 16px;
+    --radius-lg: 12px;
+    --radius-md: 8px;
+    --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --shadow-sm: 0 1px 0 rgba(0,0,0,0.1);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.2);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base Styling */
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+body { 
+    margin: 0; 
+    background: var(--bg-deep); 
+    color: var(--text-main); 
+    font-family: var(--font-main); 
+    height: 100vh; 
+    overflow: hidden; 
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* Main App Container */
+.v-app { 
+    display: flex; 
+    flex-direction: column; 
+    height: 100vh; 
+    background: radial-gradient(circle at top right, #111b27 0%, #02040a 100%);
+}
+
+/* Navbar Styling */
+.v-nav { 
+    height: 64px; 
+    background: rgba(13, 17, 23, 0.8); 
+    backdrop-filter: blur(12px);
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0 24px; 
+    border-bottom: 1px solid var(--border); 
+    z-index: 100;
+}
+
+.v-logo { 
+    font-size: 20px; 
+    font-weight: 800; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.v-logo::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.v-logo span { 
+    color: var(--accent); 
+    text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.v-actions { display: flex; gap: 12px; }
+
+/* Body Layout */
+.v-body { 
+    display: flex; 
+    flex: 1; 
+    height: calc(100vh - 64px); 
+    padding: 8px;
+    gap: 8px;
+}
+
+/* Sidebar & Panels */
+.v-sidebar, .v-layers { 
+    width: 280px; 
+    background: var(--bg-panel); 
+    padding: 24px; 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius-lg);
+    overflow-y: auto; 
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main Workspace */
+.v-main { 
+    flex: 1; 
+    background: var(--bg-input); 
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    position: relative; 
+    overflow: hidden;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.canvas-holder { 
+    position: relative; 
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5); 
+    border-radius: 4px;
+    line-height: 0;
+    transition: var(--transition);
+}
+
+canvas { 
+    background: white; 
+    border-radius: 2px;
+    cursor: crosshair; 
+}
+
+/* Tools & Shapes Grids */
+.v-grid, .shapes-gallery { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 12px; 
+    margin-top: 14px; 
+}
+
+.t-btn, .s-btn { 
+    background: var(--bg-surface); 
+    border: 1px solid var(--border); 
+    color: var(--text-dim); 
+    padding: 14px; 
+    border-radius: var(--radius-md); 
+    cursor: pointer; 
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.t-btn:hover, .s-btn:hover { 
+    background: var(--border);
+    color: var(--text-main);
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+}
+
+.t-btn.active, .s-btn.active { 
+    background: var(--accent); 
+    border-color: var(--accent); 
+    color: white;
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* Controls */
+.v-group { margin-bottom: 32px; }
+.v-group label { 
+    font-size: 11px; 
+    font-weight: 700;
+    color: var(--text-dim); 
+    text-transform: uppercase; 
+    letter-spacing: 1.2px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.v-color-inp {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    padding: 4px;
+    cursor: pointer;
+}
+
+/* Range Slider Styling */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range]:focus { outline: none; }
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -6px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Buttons */
+.v-btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.v-btn-primary { 
+    background: var(--accent); 
+    color: white; 
+}
+
+.v-btn-primary:hover { 
+    background: #409eff; 
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.v-btn-danger { 
+    background: transparent; 
+    color: var(--danger); 
+    border-color: var(--border);
+}
+
+.v-btn-danger:hover { 
+    background: var(--danger); 
+    color: white; 
+}
+
+.full-btn { 
+    width: 100%; 
+    padding: 14px; 
+    background: var(--accent); 
+    color: white; 
+    border: none; 
+    border-radius: var(--radius-md); 
+    cursor: pointer; 
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: var(--transition);
+}
+
+.full-btn:hover {
+    background: #409eff;
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+/* Layers System */
+.layer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.add-l-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.layer-item { 
+    background: var(--bg-surface); 
+    padding: 14px; 
+    border-radius: var(--radius-md); 
+    margin-bottom: 10px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    cursor: pointer; 
+    border: 1px solid var(--border); 
+    transition: var(--transition);
+}
+
+.layer-item:hover {
+    border-color: var(--border-hover);
+    background: #1c2128;
+}
+
+.layer-item.active { 
+    border-color: var(--accent); 
+    background: rgba(47, 129, 247, 0.1); 
+    box-shadow: inset 0 0 10px rgba(47, 129, 247, 0.05);
+}
+
+.layer-item span {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.v-layer-ctrl { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr 1fr; 
+    gap: 8px; 
+    margin-top: auto; 
+    padding-top: 20px;
+}
+
+.v-layer-ctrl button { 
+    background: var(--bg-surface); 
+    color: var(--text-dim); 
+    border: 1px solid var(--border); 
+    padding: 10px; 
+    border-radius: var(--radius-md); 
+    cursor: pointer; 
+    transition: var(--transition);
+}
+
+.v-layer-ctrl button:hover {
+    color: var(--text-main);
+    border-color: var(--text-dim);
+}
+
+.v-layer-ctrl button.danger:hover { 
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+/* Floating Text Editor */
+#textEditor {
+    background: white;
+    border: 2px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.layer-item {
+    animation: fadeIn 0.3s ease-out;
+}
